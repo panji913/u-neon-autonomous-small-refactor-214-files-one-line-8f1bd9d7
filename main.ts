@@ -5,6 +5,9 @@
 // understatement, absurd diff stats, a cheerful sign-off that admits
 // nothing. This program prints exactly that one line and exits.
 
+import * as fs from "node:fs";
+import * as path from "node:path";
+
 const LINE =
   "small refactor: renamed one variable, touched 214 files, changed nothing, broke nothing (that we know of) — ship it";
 
@@ -15,3 +18,9 @@ if (LINE.includes("\n")) {
 }
 
 console.log(LINE);
+
+// Also write the same entry to /output/entry.txt so the run is judged:
+// make.fun reads MAKEFUN_OUTPUT_DIR/entry.txt ("no judged work" without it).
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "entry.txt"), LINE + "\n", "utf8");
